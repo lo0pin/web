@@ -1,0 +1,230 @@
+/* Shotcut – seitenspezifische Ergänzungen zu serious.css
+   Nach serious.css laden. Kompatibel mit .wrap und .table-wrap. */
+
+/* Seitenlayout und Überschrift (außerhalb von header.hero) */
+main {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 35px 24px;
+}
+
+main > h1 {
+    font-size: clamp(1.75rem, 4vw, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    margin: 8px 0 12px;
+}
+
+main > .eyebrow {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* Suche, Relevanzfilter und Druck-Schaltfläche */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 12px;
+}
+
+.controls :is(input, select, button) {
+    font: inherit;
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.controls input {
+    flex: 1 1 220px;
+}
+
+.controls button {
+    cursor: pointer;
+}
+
+.controls button:hover {
+    border-color: var(--accent);
+}
+
+.controls :is(input, select, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#count {
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+/* Tabellencontainer: .table-wrap stammt aus serious.css;
+   .wrap unterstützt auch das unveränderte ursprüngliche HTML. */
+.wrap {
+    overflow-x: auto;
+    margin: 17px 0 25px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+:is(.wrap, .table-wrap) {
+    background: var(--paper);
+}
+
+/* Ergänzungen zum bestehenden Tabellen- und kbd-Design */
+tbody tr:hover {
+    background: var(--pale);
+}
+
+tr[data-priority="1"] td:first-child {
+    border-left: 4px solid var(--accent);
+}
+
+.rank {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    width: 45px;
+}
+
+.action {
+    font-weight: 600;
+    min-width: 190px;
+}
+
+.context,
+.priority {
+    font-size: .8rem;
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+.priority.p1 {
+    font-weight: 800;
+    color: var(--accent);
+}
+
+kbd {
+    display: inline-block;
+    min-width: 26px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+/* JavaScript setzt das hidden-Attribut beim Filtern. */
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 540px) {
+    main {
+        padding: 24px 14px;
+    }
+
+    .controls > * {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+/* Automatischer Dark Mode: serious.css hat nur ein helles Farbschema.
+   Hart codierte Farben von Tabellenköpfen und kbd separat überschreiben. */
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --ink: #edf2f7;
+        --muted: #aab8c5;
+        --navy: #243d50;
+        --accent: #82bfff;
+        --pale: #253441;
+        --line: #35434f;
+        --paper: #1c252e;
+        --background: #131a21;
+    }
+
+    th {
+        background: var(--navy);
+        color: var(--ink);
+    }
+
+    kbd {
+        background: var(--pale);
+        color: var(--ink);
+        border-color: var(--line);
+        box-shadow: 0 2px var(--line);
+    }
+}
+
+/* Druck/PDF: nur die aktuell sichtbaren Treffer drucken. */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    main {
+        max-width: none;
+        padding: 0;
+    }
+
+    main > h1 {
+        font-size: 24pt;
+    }
+
+    .controls,
+    #count {
+        display: none !important;
+    }
+
+    :is(.wrap, .table-wrap) {
+        overflow: visible;
+        border: 0;
+        margin: 0;
+    }
+
+    table {
+        min-width: 0;
+        font-size: 9pt;
+        line-height: 1.3;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    th {
+        position: static;
+        background: #eee;
+        color: #111;
+    }
+
+    th, td {
+        padding: 5px 6px;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    .action {
+        min-width: 0;
+    }
+
+    .context,
+    .priority {
+        font-size: 8pt;
+        white-space: normal;
+    }
+
+    kbd {
+        font-size: 9pt;
+        background: #fff;
+        box-shadow: none;
+    }
+}
