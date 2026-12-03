@@ -3509,23 +3509,21 @@
       "content_de": "~Eine Lötstelle ist schnell gesetzt. Reue an einer bereits montierten Installation ist unerquicklich.~\n\nBevor ich die reaktive Flurbeleuchtung an die Wand gebracht habe, wollte ich das Verhalten des Lichtsensors sauber verstanden wissen.\n\nDie Leiste sollte bei Dämmerung reagieren — nicht bei hellem Tageslicht, aber auch nicht erst in beinahe völliger Finsternis. Das klingt einfach, bis man sich vergegenwärtigt, was ein LDR tatsächlich ist:\n\nKein intelligenter Sensor.\n\nNur ein Widerstand, dessen Wert sich mit dem Licht ändert.\n\nDas eigentliche Design findet also im **Spannungsteiler** rundherum statt.\n\n---\n\n## Warum LTspice hier sinnvoll war\n\nDie Frage war an diesem Punkt nicht, ob der LDR grundsätzlich funktioniert.\nNatürlich tut er das.\n\nDie eigentliche Frage lautete:\n\n~Liefert er im relevanten Bereich eine brauchbare Spannungskurve?~\n\nAlso habe ich nicht zuerst verdrahtet und später gehofft, sondern den Spannungsteiler in **LTspice** aufgebaut.\n\nDer LDR wurde als veränderlicher Widerstand modelliert, dessen Wert über\n\n~.step param x~\n\nvariiert wurde.\n\nDamit ließ sich das Verhalten für verschiedene Widerstandsbereiche simulieren, bevor die Hardware endgültig feststand.\n\n---\n\n## Was getestet wurde\n\nVerglichen wurden mehrere Pull-up-Widerstände:\n\n- **44 kΩ**\n- **220 kΩ**\n- **440 kΩ**\n- **660 kΩ**\n\nDer LDR hing gegen **GND**, der feste Widerstand zog den Teilerpunkt auf **5 V** hoch.\n\nGenau dieser Teilerpunkt — später am **Arduino A0** — war die interessierende Spannung.\n\nDie Simulation war also kein akademisches Zierwerk, sondern ein direktes Abbild der späteren Schaltung.\n\n---\n\n## Was die Kurven zeigten\n\nDas Ergebnis war angenehm nüchtern.\n\nKleine Pull-up-Widerstände ließen die Kurve sehr rasch ansteigen.\nPraktisch bedeutet das: Die Spannung „verbraucht“ ihre Änderung zu früh. Dort, wo noch unterscheidbar gemessen werden sollte, wird der Bereich bereits zusammengedrückt.\n\nGroße Pull-up-Widerstände verteilten die Kurve im oberen Bereich großzügiger.\nDadurch wurde die Trennung in dunkleren Verhältnissen besser.\n\nAber wie so oft kippt Tugend schnell in Übertreibung.\nEin sehr großer Widerstand ist nicht automatisch „besser“, nur weil die Kurve glatter oder edler aussieht.\n\nUnd genau darin steckt der entscheidende Satz dieses Schritts:\n\n~Linearität ist kein Selbstzweck. Entscheidend ist Auflösung im relevanten Bereich.~\n\nNicht an den Extremen.\nNicht fürs Lehrbuch.\nFür den tatsächlichen Flur.\n\n---\n\n## Warum 220 kΩ gewonnen hat\n\nDie Entscheidung fiel auf **220 kΩ**.\n\nNicht, weil diese Kurve am hübschesten war.\nNicht, weil sie in irgendeinem abstrakten Sinn die linearste gewesen wäre.\n\nSondern, weil sie der sinnvollste Kompromiss war.\n\nSie bot:\n\n- genügend Trennung im dämmrigen und dunklen Bereich\n- einen stabilen, brauchbaren ADC-Schwellwert\n- vernünftiges Verhalten für die reale Installation\n\nMit anderen Worten: Sie passte zum Problem, statt nur das Diagramm zu schmeicheln.\n\n---\n\n## Entwerfen, bevor man baut\n\nDas war einer dieser kleinen ingenieurmäßigen Momente, die einem später unverhältnismäßig viel Ärger ersparen.\n\nWenn die Leiste einmal montiert, die Leitungen verklebt, die Sensoren platziert und das Ganze Teil der Wand geworden ist, möchte man nicht erst dann bemerken, dass die Hell-Dunkel-Schwelle sich benimmt wie ein trunkener Orakelpriester.\n\nLTspice hat genau das vermeidbar gemacht.\n\nEs ersetzte die Praxistests nicht.\nAber es verkleinerte den Suchraum, machte die Zielkonflikte sichtbar und verlieh der Bauteilwahl einen Hauch von Absicht statt Improvisation.\n\nGenau das soll Simulation leisten.\n\n---\n\n## Der stille Verdienst dieses Schritts\n\nNichts am späteren Flureffekt verrät dem Betrachter, dass davor eine Parametersweep stand.\n\nNiemand sieht die `.step`-Direktive.\nNiemand beklatscht die Teilerkurve.\n\nAber die Installation verhält sich überzeugend wegen genau dieser unsichtbaren Vorarbeit.\n\nUnd so funktionieren die besseren Teile der Elektronik oft überhaupt:\n\nDer sichtbare Effekt bekommt die Romantik.\nDer simulierte Widerstand behält das letzte Wort.",
       "images": [
         {
-        "src": "/web/assets/img/news/corridor_ltspice_schematic01.png",
-        "alt": "LTspice schematic of the LDR voltage divider used for the corridor light project",
-        "caption": "The simulated divider mirrored the real circuit: LDR to ground, pull-up resistor to 5 V, output node to A0"
+          "src": "/web/assets/img/news/corridor_ltspice_schematic01.png",
+          "alt": "LTspice schematic of the LDR voltage divider used for the corridor light project",
+          "caption": "The simulated divider mirrored the real circuit: LDR to ground, pull-up resistor to 5 V, output node to A0"
         },
         {
-        "src": "/web/assets/img/news/corridor_ltspice_plot01.png",
-        "alt": "LTspice plot comparing voltage curves for 44k, 220k, 440k and 660k pull-up resistors",
-        "caption": "A parameter sweep made the trade-offs visible before any hardware was fixed to the wall"
+          "src": "/web/assets/img/news/corridor_ltspice_plot01.png",
+          "alt": "LTspice plot comparing voltage curves for 44k, 220k, 440k and 660k pull-up resistors",
+          "caption": "A parameter sweep made the trade-offs visible before any hardware was fixed to the wall"
         },
         {
-        "src": "/web/assets/img/news/corridor_ltspice_plot02.png",
-        "alt": "Close view of simulated voltage curve behavior in the relevant dark range",
-        "caption": "Small resistors saturate early; larger ones spread the curve more usefully in darker conditions"
+          "src": "/web/assets/img/news/corridor_ltspice_plot02.png",
+          "alt": "Close view of simulated voltage curve behavior in the relevant dark range",
+          "caption": "Small resistors saturate early; larger ones spread the curve more usefully in darker conditions"
         }
       ]
     }
-
-
   ]
 }
