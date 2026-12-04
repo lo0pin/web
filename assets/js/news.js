@@ -77,6 +77,7 @@
       nas: "NAS",
       bme_meteorology: "BME - Meteorolgy",
       pcb_basics: "PCB Basics",
+      corridor_light: "Beleutchtungsleiste"
       
     },
     nerdism: {
@@ -152,6 +153,7 @@
       nas: "electronics/nas.html",
       bme_meteorology: "electronics/bme_meteorology.html",
       pcb_basics: "electronics/pcb.html",
+      corridor_light: "electronics/corridor_light.html",
     },
     nerdism: {
       gothic_mod: "nerdism/gothic_mod.html",
