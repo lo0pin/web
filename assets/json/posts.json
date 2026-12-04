@@ -3482,7 +3482,7 @@
     {
       "id": "2026-03-18_electronics_corridor_light_03_19_34",
       "topic": "electronics",
-      "subtopic": "beleuchtungsleiste",
+      "subtopic": "corridor_light",
       "date": "2026-11-13",
       "title": "Part III: You Don’t Measure Light — You Design the Voltage Curve",
       "format": "markdown",
